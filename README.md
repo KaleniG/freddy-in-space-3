@@ -85,7 +85,7 @@ There is also `overlays.default`, which adds `pkgs.freddy-in-space-3`.
 
 ```sh
 sudo dpkg --add-architecture i386 && sudo apt update
-sudo apt install wine wine32:i386 mesa-vulkan-drivers:i386 curl
+sudo apt install wine wine32:i386 xdotool mesa-vulkan-drivers:i386 curl
 ```
 
 Then, in the folder with this README:
@@ -99,7 +99,7 @@ Then, in the folder with this README:
 ## Fedora
 
 ```sh
-sudo dnf install wine mesa-vulkan-drivers.i686 curl
+sudo dnf install wine xdotool mesa-vulkan-drivers.i686 curl
 ```
 
 Then the same three commands as for [Debian](#debian-ubuntu-mint).
@@ -107,15 +107,15 @@ Then the same three commands as for [Debian](#debian-ubuntu-mint).
 ## Arch
 
 ```sh
-sudo pacman -S wine lib32-vulkan-icd-loader curl
+sudo pacman -S wine xdotool lib32-vulkan-icd-loader curl
 ```
 
 Then the same three commands as for [Debian](#debian-ubuntu-mint).
 
 ## Other Linux
 
-Install Wine 10 or newer with support for 32-bit programs, and a 32-bit Vulkan driver. Then use the
-same three commands as for [Debian](#debian-ubuntu-mint).
+Install Wine 10 or newer with support for 32-bit programs, and `xdotool`, a 32-bit Vulkan driver.
+Then use the same three commands as for [Debian](#debian-ubuntu-mint).
 
 ## Windows
 
@@ -152,6 +152,9 @@ The game gets a Wine folder of its own. It is not changed in any way.
 **DXVK.** With Wine's own Direct3D 9, the lower half of the picture stays black in games made with
 this engine. [DXVK](https://github.com/doitsujin/dxvk) draws it right. The Nix package brings it;
 elsewhere, `install` downloads it.
+
+**Full screen.** The game makes its window as large as the desktop, but GNOME's bar would stay above
+it. The script tells the desktop that the window is meant to be full screen.
 
 Tested in December 2026 with Wine 11.21 on NixOS with GNOME. The other systems are not tested.
 
